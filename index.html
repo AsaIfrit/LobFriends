@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head><meta name="lf-ver" content="20261209c"><script>window.JSV={"js/audio.js":"ececf928e7","js/bars.js":"8260952620","js/bee.js":"39b02f17e9","js/cave.js":"76239ff7ae","js/clam.js":"ed68dd1b4f","js/cloud.js":"9c73bb52ef","js/compat.js":"69e7ff7c78","js/critter.js":"2a4219b948","js/daily.js":"85533c0f33","js/engine.js":"a26a2e48b1","js/extra.js":"0b89a56725","js/forest.js":"b01b7761d9","js/game.js":"bc8cfd29c4","js/gfield.js":"23a14abd42","js/gfx.js":"1c5327143c","js/gsta.js":"d616c88e32","js/guild.js":"6932325442","js/harbor.js":"33017b3e03","js/interior.js":"ea7e17c5f5","js/items.js":"031e16b662","js/leakdog.js":"b60f2b89f6","js/mall.js":"c01f957a95","js/mapedit.js":"002c01bb78","js/mapedit2.js":"e490daae67","js/mapedit3.js":"be353ce9fa","js/mapedit4.js":"32e9ed66fb","js/mapedit5.js":"622aba8102","js/mapedit6.js":"ca9f42290d","js/mapedit7.js":"7215646cb1","js/mapedit8.js":"1738e6094a","js/mapedit9.js":"2ee9552b7d","js/maps.js":"96b83c1795","js/mats.js":"2324258d5e","js/models.js":"493c0cabf9","js/models_acc.js":"e80fbf08ee","js/models_furn.js":"65eba98ba0","js/models_gs.js":"56d434c07e","js/models_lod.js":"7b983968bf","js/models_mist.js":"d91f1c23f8","js/models_mon.js":"c6ef4e2d3e","js/models_mv.js":"cb31b0f05b","js/models_mv_core.js":"e94d702ed3","js/monlv.js":"53518395c8","js/mushvil.js":"fb448ea278","js/net.js":"817758a1ea","js/npcnav.js":"18b259076a","js/party.js":"2fd12d4e98","js/perf.js":"45fa0f197f","js/photo.js":"5e56a92453","js/skills.js":"7eb466f019","js/slots.js":"367c3005ec","js/social.js":"7d5426f3db","js/three.min.js":"212dfd8fc1","js/trade.js":"a0e7344896","js/ui.js":"76b9437606","js/upgrade.js":"bf334372f8","js/world.js":"1482b2e5eb"};</script>
+<head><meta name="lf-ver" content="20261209d"><script>window.JSV={"js/audio.js":"ececf928e7","js/bars.js":"8260952620","js/bee.js":"39b02f17e9","js/cave.js":"76239ff7ae","js/clam.js":"ed68dd1b4f","js/cloud.js":"9c73bb52ef","js/compat.js":"69e7ff7c78","js/critter.js":"2a4219b948","js/daily.js":"85533c0f33","js/engine.js":"e70b79fc78","js/extra.js":"0b89a56725","js/fbatch.js":"638a409e30","js/forest.js":"b01b7761d9","js/game.js":"bc8cfd29c4","js/gfield.js":"23a14abd42","js/gfx.js":"1c5327143c","js/gsta.js":"d616c88e32","js/guild.js":"6932325442","js/harbor.js":"33017b3e03","js/interior.js":"ea7e17c5f5","js/items.js":"031e16b662","js/leakdog.js":"b60f2b89f6","js/mall.js":"c01f957a95","js/mapedit.js":"002c01bb78","js/mapedit2.js":"e490daae67","js/mapedit3.js":"be353ce9fa","js/mapedit4.js":"32e9ed66fb","js/mapedit5.js":"622aba8102","js/mapedit6.js":"ca9f42290d","js/mapedit7.js":"7215646cb1","js/mapedit8.js":"1738e6094a","js/mapedit9.js":"2ee9552b7d","js/maps.js":"96b83c1795","js/mats.js":"2324258d5e","js/models.js":"493c0cabf9","js/models_acc.js":"e80fbf08ee","js/models_furn.js":"65eba98ba0","js/models_gs.js":"56d434c07e","js/models_lod.js":"7b983968bf","js/models_mist.js":"d91f1c23f8","js/models_mon.js":"c6ef4e2d3e","js/models_mv.js":"cb31b0f05b","js/models_mv_core.js":"e94d702ed3","js/monlv.js":"53518395c8","js/mushvil.js":"fb448ea278","js/net.js":"817758a1ea","js/npcnav.js":"18b259076a","js/party.js":"2fd12d4e98","js/perf.js":"45fa0f197f","js/photo.js":"5e56a92453","js/skills.js":"7eb466f019","js/slots.js":"367c3005ec","js/social.js":"7d5426f3db","js/three.min.js":"212dfd8fc1","js/trade.js":"a0e7344896","js/ui.js":"76b9437606","js/upgrade.js":"bf334372f8","js/world.js":"f339a33098"};</script>
 <script>/* 錯誤回報：遊戲出錯時在畫面底部顯示錯誤訊息（方便截圖回報），點一下關閉 */(function(){var shown=0;function show(m){if(shown>4)return;shown++;var d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:rgba(160,30,40,.92);color:#fff;font:12px/1.4 monospace;padding:8px 10px;border-radius:10px;max-height:40vh;overflow:auto;white-space:pre-wrap;word-break:break-all';d.onclick=function(){d.remove();};(document.body||document.documentElement).appendChild(d);d.textContent='⚠️ 遊戲發生錯誤（請截圖回報，點一下關閉）\n';}d.textContent+='\n'+m;}
 window.addEventListener('error',function(e){if(e&&e.target&&e.target!==window&&(e.target.src||e.target.href)){var u=e.target.src||e.target.href||'';if(/\/js\/[^\/]+\.js/.test(u)&&u.indexOf(location.host)>=0)show('載入失敗：'+u.split('/').pop());return;}var f=(e.filename||'').split('/').pop();show((e.message||'錯誤')+'  @ '+f+':'+(e.lineno||0)+':'+(e.colno||0));},true);
 window.addEventListener('unhandledrejection',function(e){var r=e.reason;var m=r&&(r.message||String(r))||'';if(/fetch|network|Failed to fetch|Load failed|AbortError/i.test(m))return;show('Promise：'+m);});})();</script>
@@ -1019,8 +1019,8 @@ body.darkui #chatLog div,body.darkui #hbLabel{background:rgba(0,0,0,.5)}
   <button class="qb lav close" data-close="iosFs">知道了</button></div></div>
 
 <script src="js/three.min.js?v=212dfd8fc1"></script>
-<script src="config.js?v=20261209c"></script>
-<script src="firebase-config.js?v=20261209c"></script>
+<script src="config.js?v=20261209d"></script>
+<script src="firebase-config.js?v=20261209d"></script>
 <script>/* 連線用自架伺服器（WS_URL）時不需要 Supabase 函式庫：不載入（省掉一個會擋住後面程式的外部下載） */if(!(window.LOBSTER_CONFIG&&LOBSTER_CONFIG.WS_URL))document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"><\/script>');</script>
 <script src="js/compat.js?v=69e7ff7c78"></script>
 <script src="js/models.js?v=493c0cabf9"></script>
@@ -1030,14 +1030,14 @@ body.darkui #chatLog div,body.darkui #hbLabel{background:rgba(0,0,0,.5)}
 <script src="js/models_lod.js?v=7b983968bf"></script>
 <script src="js/models_mon.js?v=c6ef4e2d3e"></script>
 <script src="js/models_acc.js?v=e80fbf08ee"></script>
-<script src="js/engine.js?v=a26a2e48b1"></script>
+<script src="js/engine.js?v=e70b79fc78"></script>
 <script src="js/audio.js?v=ececf928e7"></script>
 <script src="js/items.js?v=031e16b662"></script>
 <script src="js/monlv.js?v=53518395c8"></script>
 <script src="js/critter.js?v=2a4219b948"></script>
 <script src="js/mats.js?v=2324258d5e"></script>
 <script src="js/cave.js?v=76239ff7ae"></script>
-<script src="js/world.js?v=1482b2e5eb"></script>
+<script src="js/world.js?v=f339a33098"></script>
 <script src="js/harbor.js?v=33017b3e03"></script>
 <script src="js/game.js?v=bc8cfd29c4"></script>
 <script src="js/npcnav.js?v=18b259076a"></script>
@@ -1073,6 +1073,7 @@ body.darkui #chatLog div,body.darkui #hbLabel{background:rgba(0,0,0,.5)}
 <script src="js/mapedit7.js?v=7215646cb1"></script>
 <script src="js/mapedit8.js?v=1738e6094a"></script>
 <script src="js/mapedit9.js?v=2ee9552b7d"></script>
+<script src="js/fbatch.js?v=638a409e30"></script>
 <script src="js/interior.js?v=ea7e17c5f5"></script>
 <script src="js/slots.js?v=367c3005ec"></script>
 <script>/* 離線快取（sw.js）：第二次開遊戲幾乎不用重新下載，更新時只下載有變的檔案 */if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});</script>
