@@ -7,7 +7,9 @@
 const CACHE = 'sami-v1';
 const CDN_OK = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.gstatic\.com\/)/;/* 網址本身就帶版本的外部檔案 */
 self.addEventListener('install', (e) => { self.skipWaiting(); });
-self.addEventListener('activate', (e) => { e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k); await self.clients.claim(); })()); });
+self.addEventListener('activate', (e) => { e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CACHE && k !== GEO) await caches.delete(k); await self.clients.claim(); })()); });
+/* 形狀快取（js/geocache.js）：遊戲把算好的形狀存成 geodata.js 放在 'sami-geo'；還沒有就回空的程式（不會報錯） */const GEO = 'sami-geo';
+async function geoData() { try { const c = await caches.open(GEO); const hit = await c.match(new URL('geodata.js', self.registration.scope).href); if (hit) return hit; } catch (_) { } return new Response('', { headers: { 'Content-Type': 'application/javascript' } }); }
 const isIndex = (u) => u.origin === self.location.origin && (/\/$/.test(u.pathname) || /\/index\.html$/.test(u.pathname));
 async function put(req, res) {
   if (!res || !(res.ok || (res.type === 'opaque' && CDN_OK.test(req.url))) || !(res.type === 'basic' || res.type === 'cors' || res.type === 'opaque')) return;/* 外部帶版本的檔案（Firebase、字型）是不透明回應，也收 */
@@ -35,6 +37,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request; if (req.method !== 'GET' || req.headers.has('range')) return;
   const u = new URL(req.url);
   if (u.origin === self.location.origin) {
+    if (/\/geodata\.js$/.test(u.pathname)) { e.respondWith(geoData()); return; }
     if (req.mode === 'navigate' || isIndex(u)) { if (u.searchParams.has('_')) return;/* 檢查更新：直接上網 */ e.respondWith(networkFirst(req)); return; }
     if (/\/audio\//.test(u.pathname) || /\/(sw\.js|manifest\.json)$/.test(u.pathname)) return;
     if (u.searchParams.has('v')) { e.respondWith(cacheFirst(req)); return; }
