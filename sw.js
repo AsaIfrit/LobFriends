@@ -40,6 +40,7 @@ self.addEventListener('fetch', (e) => {
     if (/\/geodata\.js$/.test(u.pathname)) { e.respondWith(geoData()); return; }
     if (req.mode === 'navigate' || isIndex(u)) { if (u.searchParams.has('_')) return;/* 檢查更新：直接上網 */ e.respondWith(networkFirst(req)); return; }
     if (/\/audio\//.test(u.pathname) || /\/(sw\.js|manifest\.json)$/.test(u.pathname)) return;
+    if (/\/img\/(icon-|appicon\/)/.test(u.pathname)) return;/* App 圖示一律直接上網拿（20261212 使用者：安裝時跳出舊圖示＝快取裡的舊圖） */
     if (u.searchParams.has('v')) { e.respondWith(cacheFirst(req)); return; }
     if (/\.(png|jpg|jpeg|webp|gif|svg|bin|json)$/.test(u.pathname)) { e.respondWith(staleRevalidate(req)); return; }
     return;
