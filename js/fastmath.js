@@ -1,0 +1,1 @@
+{const t=Math.hypot;Math.hypot=function(a,h,o,M){return void 0===M?void 0===o?void 0===h?void 0===a?0:Math.abs(a):Math.sqrt(a*a+h*h):Math.sqrt(a*a+h*h+o*o):t.apply(Math,arguments)}}
