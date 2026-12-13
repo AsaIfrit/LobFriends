@@ -1,0 +1,1 @@
+const SUN_SH={on:!0};function sunShadow(n){n=!!n,SUN_SH.on!==n&&(SUN_SH.on=n,n?sun.shadow.needsUpdate=!0:sun.shadow.autoUpdate=!1)}{let n=sun.shadow.intensity;Object.defineProperty(sun.shadow,"intensity",{configurable:!0,enumerable:!0,get:()=>SUN_SH.on?n:0,set(e){n=e}})}
