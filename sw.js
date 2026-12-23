@@ -41,6 +41,10 @@ self.addEventListener('fetch', (e) => {
     if (req.mode === 'navigate' || isIndex(u)) { if (u.searchParams.has('_')) return;/* 檢查更新：直接上網 */ e.respondWith(networkFirst(req)); return; }
     if (/\/audio\//.test(u.pathname) || /\/(sw\.js|manifest\.json)$/.test(u.pathname)) return;
     if (/\/img\/(icon-|appicon\/)/.test(u.pathname)) return;/* App 圖示一律直接上網拿（20261212 使用者：安裝時跳出舊圖示＝快取裡的舊圖） */
+    /* 舊版頁面仍要求 v2。只將在用的寶物彈珠導向新版，保留其他遊戲資源的快取。 */
+    if (u.searchParams.get('v') === '2' && /\/img\/icons\/runes\/rn_(?!09|19|28|35|49)(?:0[1-9]|[1-4][0-9]|50)\.webp$/.test(u.pathname)) {
+      u.searchParams.set('v', '3'); e.respondWith(cacheFirst(new Request(u.href, req))); return;
+    }
     if (u.searchParams.has('v')) { e.respondWith(cacheFirst(req)); return; }
     if (/\.(png|jpg|jpeg|webp|gif|svg|bin|json)$/.test(u.pathname)) { e.respondWith(staleRevalidate(req)); return; }
     return;
