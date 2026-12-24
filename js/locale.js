@@ -77,6 +77,18 @@ let samiLocaleUI={
 function samiNamedLabel(pos,name,fallback){
   return samiLocaleUI?samiLocaleUI[pos].replace('{n}',()=>name):fallback;
 }
+function samiGiantName(name){
+  if(SAMI_LANG==='es')return name+' gigante';
+  if(SAMI_LANG==='th')return name+'ยักษ์';
+  return samiText('巨大').trim() + (['en','ko'].includes(SAMI_LANG)?' ':'') + name;
+}
+function samiFurnitureName(name,color,description){
+  if(['en','ko','th','es'].includes(SAMI_LANG)){
+    return name+' ('+color+')'+(description?' · '+description:'');
+  }
+  if(description)return color+(SAMI_LANG==='ja'?'の':samiText('的'))+name+'・'+description;
+  return name+'（'+color.replace(samiText('色'),'')+'）';
+}
 // Block recipes share stable material and colour IDs. Names are display-only.
 function samiBlockColor(id){
   const key=id.split('_').at(-1);
@@ -86,8 +98,13 @@ function samiBlockColor(id){
   return SAMI_LANG==='es'?samiText(color).toLowerCase():samiText(color);
 }
 function samiBlockLabel(id,fallback){
-  if(!samiLocaleUI)return fallback;
   const [shape,material]=id.split('_');
+  if(SAMI_LANG==='en' && shape!=='blk'){
+    const mat=({st:'Stone',stone:'Stone',br:'Brick',cr:'Crystal',crys:'Crystal',rf:'Roof Tile'})[material]||'Wood';
+    const noun=({stair:'Stairs',slab:'Floor',wall:'Wall',post:'Post'})[shape];
+    return [samiBlockColor(id),mat,noun].filter(Boolean).join(' ');
+  }
+  if(!samiLocaleUI)return fallback;
   const shade=samiBlockColor(id);
   let name;
   if(shape==='blk'){
