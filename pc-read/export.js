@@ -3,6 +3,7 @@ import {initializeAuth,inMemoryPersistence,browserPopupRedirectResolver,signInWi
 import {original} from './service.js';
 import {bundle,backupBundle} from './bundle.js';
 import {receiver} from './pair.js';
+import {filterSlots} from './slots.js';
 const desktop=receiver();
 const $=id=>document.getElementById(id);
 const status=text=>$('state').textContent=text;
@@ -42,7 +43,7 @@ function show(data){
     };
     $('result').append(msg,send);
   }
-  status(data.source==='slot'?'角色 '+(data.row.slot+1)+' 已唯讀取得，存檔格式 v'+data.row.ver+'。下載後請清除並登出。':'已讀取歷史備份，下載後請清除並登出。');
+  status((data.source==='slot'?'角色 '+(data.row.slot+1)+' 已唯讀取得，存檔格式 v'+data.row.ver+'。':'已讀取歷史備份。')+(code?'請核對配對碼。':'下載後請清除並登出。'));
 }
 $('clear').onclick=async()=>{desktop?.cancel();clear();await signOut(auth);status('已登出。')};
 window.addEventListener('pagehide',()=>{clear();signOut(auth)});
@@ -72,19 +73,20 @@ $('signin').onclick=async()=>{
         }finally{if(live())for(const el of $('choices').children)el.disabled=false}
       };
     }
+    const listRoles=async()=>{
+      const src=await filterSlots(await service.catalog(),user,live);
+      if(!live())return;
+      modes();
+      status(src.occupied.length?'已登入，請選擇角色。':'沒有已建立的角色。');
+      for(const k of src.occupied)item('角色 '+(k+1)+(k===src.current?'（目前）':''),async()=>{
+        const row=await service.load(k,src.revision);
+        if(!live()||row.slot!==k||row.rootTime!==src.revision)throw {issue:'changed'};
+        show(bundle({...row,occupied:src.occupied}));
+      });
+    };
     const modes=()=>{
       $('choices').replaceChildren();
-      item('原版角色清單',async()=>{
-        const src=await service.catalog();
-        if(!live())return;
-        modes();
-        status(src.occupied.length?'請選擇角色。':'沒有已建立的角色。');
-        for(const k of src.occupied)item('角色 '+(k+1)+(k===src.current?'（目前）':''),async()=>{
-          const row=await service.load(k,src.revision);
-          if(!live()||row.slot!==k||row.rootTime!==src.revision)throw {issue:'changed'};
-          show(bundle(row));
-        });
-      });
+      item('原版角色清單',listRoles);
       item('原版長期備份',async()=>{
         const rows=await service.backups();
         if(!live())return;
@@ -94,18 +96,10 @@ $('signin').onclick=async()=>{
       });
     };
     status('正在取得角色清單…');
-    const src=await service.catalog();
-    if(!live())return;
-    modes();
-    status(src.occupied.length?'已登入，請選擇角色。':'沒有已建立的角色。');
-    for(const k of src.occupied)item('角色 '+(k+1)+(k===src.current?'（目前）':''),async()=>{
-      const row=await service.load(k,src.revision);
-      if(!live()||row.slot!==k||row.rootTime!==src.revision)throw {issue:'changed'};
-      show(bundle(row));
-    });
+    await listRoles();
   }catch(e){if(id===epoch){
     await signOut(auth);
-    if(id===epoch)status(({forbidden:'此帳號未開放。',version:'目前的存檔版本較新。',missing:'找不到雲端存檔。',unavailable:'讀取服務暫時無法使用。'})[e.issue]||'登入或讀取未完成。');
+    if(id===epoch)status(({changed:'角色清單已變更，請重新登入。',summary:'無法確認角色清單。',forbidden:'此帳號未開放。',version:'目前的存檔版本較新。',missing:'找不到雲端存檔。',unavailable:'讀取服務暫時無法使用。'})[e.issue]||'登入或讀取未完成。');
   }}
   finally{$('signin').disabled=false}
 };
