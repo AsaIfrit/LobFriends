@@ -2,6 +2,8 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {initializeAuth,inMemoryPersistence,browserPopupRedirectResolver,signInWithPopup,GoogleAuthProvider,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {original} from './service.js';
 import {bundle,backupBundle} from './bundle.js';
+import {receiver} from './pair.js';
+const desktop=receiver();
 const $=id=>document.getElementById(id);
 const status=text=>$('state').textContent=text;
 const cfg=window.LOBSTER_FIREBASE;
@@ -26,9 +28,23 @@ function show(data){
   a.download='sami-'+data.source+'-'+data.row.t+'.json';
   a.textContent='下載這份預覽檔';
   $('result').append(a);
+  const code=desktop?.label();
+  if(code){
+    const msg=document.createElement('p');
+    msg.textContent='請確認本機 Godot 顯示的配對碼也是 '+code+'。如果你沒有自行啟動本機預覽，請勿傳送。';
+    const send=document.createElement('button');
+    send.textContent='傳送至本機 Godot';
+    send.onclick=async()=>{
+      if(!auth.currentUser||!desktop.send(data)){status('配對已失效，請從本機預覽重新開啟。');return}
+      clear();
+      await signOut(auth);
+      status('資料已送往本機，請回到 Godot 預覽頁確認結果。此頁已登出。');
+    };
+    $('result').append(msg,send);
+  }
   status(data.source==='slot'?'角色 '+(data.row.slot+1)+' 已唯讀取得，存檔格式 v'+data.row.ver+'。下載後請清除並登出。':'已讀取歷史備份，下載後請清除並登出。');
 }
-$('clear').onclick=async()=>{clear();await signOut(auth);status('已登出。')};
+$('clear').onclick=async()=>{desktop?.cancel();clear();await signOut(auth);status('已登出。')};
 window.addEventListener('pagehide',()=>{clear();signOut(auth)});
 $('signin').onclick=async()=>{
   clear();
